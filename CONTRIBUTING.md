@@ -51,16 +51,15 @@ read as-is, so they are kept free of tags that only mean something to this test.
 
 ## Bootstrap
 
-This build uses DevPublish to test DevPublish. The version it uses is pinned by the
-`devPublishBootstrap-*` libraries in `gradle/libs.versions.toml`.
-
-The pinned versions are timestamped snapshots, which Maven Central deletes after 90 days. To update
-them, copy the `<value>` of each module's latest `jar` from its `maven-metadata.xml`, for example
-https://central.sonatype.com/repository/maven-snapshots/dev/adamko/gradle/dev-publish-plugin/1.2.0-SNAPSHOT/maven-metadata.xml.
-The build number differs per module.
+This build uses DevPublish to test DevPublish. The version it uses is the previous release, set by
+`devPublishBootstrap` in `gradle/libs.versions.toml`.
 
 ## Releasing
 
-1. Update `version` in `gradle.properties`, and the Dev Publish version pinned in `examples/`
-   (`ExamplesTest` checks they match).
+1. Set `version` in `gradle.properties` to the release version.
 2. Merge to `main`, `.github/workflows/workflow_release.yml` publishes.
+3. Once the release is published:
+   - set `version` in `gradle.properties` to the next snapshot,
+   - set `devPublishBootstrap` in `gradle/libs.versions.toml` to the release,
+   - set the Dev Publish version pinned in `examples/` to the release (`ExamplesTest` checks they
+     match).
